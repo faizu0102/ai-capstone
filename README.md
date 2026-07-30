@@ -4,16 +4,18 @@
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://conventionalcommits.org)
+[![Code Style](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](https://standardjs.com/)
 
-> A professional portfolio project demonstrating modern full-stack development practices with AI-assisted workflows
+> A professional capstone project showcasing enterprise-grade backend development, RESTful API design, and modern DevOps practices—built with AI-powered development tools to demonstrate efficient human-AI collaboration in software engineering
 
 ## 📑 Table of Contents
 
 - [Project Description](#-project-description)
+- [Key Features](#-key-features)
 - [Objectives](#-objectives)
 - [Technology Stack](#️-technology-stack)
+- [Getting Started](#-getting-started)
 - [Folder Structure](#-folder-structure)
-- [Quick Start](#-quick-start)
 - [Installation Instructions](#-installation-instructions)
 - [Git Workflow](#-git-workflow)
 - [Conventional Commits](#-conventional-commits)
@@ -26,7 +28,37 @@
 
 ## 📋 Project Description
 
-This repository serves as the foundation for an AI-assisted software development capstone project. It showcases professional development practices, clean architecture, and effective collaboration between human developers and AI coding assistants. The project follows industry-standard conventions and is designed to demonstrate competency in modern JavaScript development, version control, and DevOps practices.
+This repository serves as the foundation for an **AI-assisted software development capstone project**, designed to showcase enterprise-level backend development skills and modern engineering practices. The project demonstrates how developers can effectively leverage AI coding assistants (Claude, Cursor IDE) to accelerate development while maintaining high code quality, comprehensive documentation, and professional standards.
+
+Built with a focus on **clean architecture**, **scalability**, and **maintainability**, this capstone project features a RESTful API backend using Node.js and Express.js, MongoDB for data persistence, Docker for containerization, and a complete CI/CD pipeline. The project emphasizes not just the final product, but the entire development lifecycle—from planning and architecture to testing, deployment, and documentation.
+
+## ✨ Key Features
+
+### Current Implementation
+- ✅ **Professional Repository Structure** - Industry-standard project organization
+- ✅ **Comprehensive Documentation** - README, CLAUDE.md, CONTRIBUTING.md with detailed guidelines
+- ✅ **Development Standards** - ESLint, Prettier, conventional commits workflow
+- ✅ **Git Workflow** - Feature branch workflow with clear branching strategy
+- ✅ **MIT Licensed** - Open-source ready with proper licensing
+
+### Planned Features (Roadmap)
+- 🔄 **RESTful API** - Full CRUD operations with Express.js
+- 🔄 **Authentication & Authorization** - JWT-based auth with refresh tokens
+- 🔄 **Database Integration** - MongoDB with Mongoose ODM
+- 🔄 **Input Validation** - Comprehensive request validation middleware
+- 🔄 **Error Handling** - Centralized error handling with custom error classes
+- 🔄 **API Documentation** - OpenAPI/Swagger specifications
+- 🔄 **Unit & Integration Testing** - Jest test suite with 80%+ coverage
+- 🔄 **Docker Support** - Containerized application with docker-compose
+- 🔄 **CI/CD Pipeline** - Automated testing and deployment
+- 🔄 **Production Deployment** - Live demo on cloud platform
+
+### AI-Assisted Development Highlights
+- 🤖 Code generation with Claude Sonnet 4.5
+- 🤖 AI-powered code reviews and refactoring
+- 🤖 Intelligent documentation generation
+- 🤖 Automated test case creation
+- 🤖 Best practices enforcement through AI
 
 ## 🎯 Objectives
 
@@ -36,25 +68,44 @@ This repository serves as the foundation for an AI-assisted software development
 - **Showcase Modern Stack**: Utilize contemporary technologies including Node.js, Express.js, MongoDB, and Docker
 - **Practice DevOps Principles**: Implement containerization, environment management, and deployment strategies
 
-## 🚀 Quick Start
+## 🚀 Getting Started
 
-Get up and running in 3 steps:
+### Quick Start (5 minutes)
+
+Get up and running in 3 easy steps:
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/faizu0102/ai-capstone.git
 cd ai-capstone
 
-# 2. View the project structure
-dir  # Windows
+# 2. Explore the structure
+dir                    # View files (Windows)
+# or
+ls -la                 # View files (Linux/Mac)
 
 # 3. Read the documentation
-# - README.md (this file) - Project overview
-# - CLAUDE.md - AI collaboration guidelines
-# - LICENSE - MIT License terms
+# - README.md (this file)     - Project overview and setup
+# - CLAUDE.md                 - AI collaboration guidelines and coding standards
+# - CONTRIBUTING.md           - Contribution workflow and guidelines
+# - docs/PROJECT_CHECKLIST.md - Development progress tracker
+# - docs/COMMIT_MESSAGES.md   - Conventional commit examples
 ```
 
-**Note**: This is currently a documentation and structure setup. Node.js application implementation is coming in Phase 2. See [Future Roadmap](#️-future-roadmap).
+### What's Next?
+
+**Current Status**: Phase 1 (Foundation) - 80% Complete
+
+This repository currently contains the **professional structure and comprehensive documentation**. The Node.js backend implementation is scheduled for Phase 2.
+
+**To start developing:**
+1. Review [CLAUDE.md](CLAUDE.md) for coding standards
+2. Check [docs/PROJECT_CHECKLIST.md](docs/PROJECT_CHECKLIST.md) for development phases
+3. Initialize Node.js: `npm init -y`
+4. Install dependencies: `npm install express mongoose dotenv`
+5. Start building! Follow the roadmap below ⬇️
+
+**Note**: See [Future Roadmap](#️-future-roadmap) for complete development timeline.
 
 ## 🛠️ Technology Stack
 
