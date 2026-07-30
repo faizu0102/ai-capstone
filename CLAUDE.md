@@ -1,157 +1,590 @@
-# CLAUDE.md — AI Collaboration Guide
+# CLAUDE.md - AI Collaboration Guidelines
 
-This file provides context and conventions for AI assistants (Cursor, Claude Code, and similar tools) working on this repository.
+> Instructions and conventions for AI-assisted development on this project
 
-## Project Overview
+## 📖 Project Overview
 
-**ai-capstone** is the foundation repository for an AI-assisted software development capstone project. The goal is to demonstrate professional development practices while building a full-stack application with Node.js, Express.js, MongoDB, and Docker.
+This is a Node.js/Express.js backend application with MongoDB integration, following modern JavaScript practices and professional development standards. The project emphasizes clean architecture, maintainability, and effective human-AI collaboration.
 
-Current phase: **repository setup and documentation**. Application code will be added incrementally in future milestones.
+### Project Context
+- **Type**: Backend REST API
+- **Stack**: Node.js, Express.js, MongoDB, Docker
+- **Purpose**: Capstone project demonstrating AI-assisted development
+- **Target**: Production-ready, portfolio-quality code
 
-## Coding Conventions
+## 🎨 Coding Conventions
 
-- Write clear, readable JavaScript using modern ES modules or CommonJS consistently (choose one when application code begins).
-- Prefer small, single-responsibility functions and modules.
-- Avoid premature abstraction; solve the current problem first.
-- Match existing patterns in the codebase before introducing new ones.
-- Keep changes focused; do not refactor unrelated code in the same commit.
+### General Principles
+1. **Clarity over Cleverness**: Write code that is easy to understand and maintain
+2. **DRY (Don't Repeat Yourself)**: Extract reusable logic into functions/modules
+3. **SOLID Principles**: Follow object-oriented design principles
+4. **Consistent Style**: Maintain uniform code style throughout the project
+5. **Meaningful Comments**: Comment the "why", not the "what"
 
-## Naming Conventions
+### Code Style
+- Use **2 spaces** for indentation
+- Use **semicolons** at the end of statements
+- Use **single quotes** for strings (except when avoiding escapes)
+- Maximum line length: **100 characters**
+- Use **trailing commas** in multi-line arrays and objects
 
-| Element | Convention | Example |
-|---------|------------|---------|
-| Files (modules) | kebab-case | `user-service.js` |
-| Files (classes) | PascalCase | `UserController.js` |
-| Variables & functions | camelCase | `getUserById`, `isValid` |
-| Constants | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT` |
-| Database collections | lowercase plural | `users`, `orders` |
-| Environment variables | UPPER_SNAKE_CASE | `MONGODB_URI` |
-| Routes | kebab-case paths | `/api/users/:id` |
-| Git branches | kebab-case | `feature/user-auth` |
+## 📝 Naming Conventions
 
-## Folder Organization
+### Variables & Functions
+```javascript
+// Use camelCase for variables and functions
+const userName = 'John';
+const userId = 123;
 
-```
-ai-capstone/
-├── src/
-│   ├── config/         # App and database configuration
-│   ├── controllers/    # Request handlers (thin layer)
-│   ├── middleware/     # Express middleware
-│   ├── models/         # Mongoose schemas and models
-│   ├── routes/         # Route definitions
-│   ├── services/       # Business logic
-│   ├── utils/          # Shared helpers
-│   └── index.js        # Application entry point
-├── tests/              # Unit and integration tests
-├── docs/               # Additional documentation
-├── docker/             # Dockerfiles and compose configs (future)
-├── .env.example        # Environment variable template (future)
-├── .gitignore
-├── CLAUDE.md
-├── LICENSE
-├── package.json
-└── README.md
+function getUserById(id) {
+  // Function implementation
+}
+
+function calculateTotalPrice(items) {
+  // Function implementation
+}
 ```
 
-When adding new code, place files in the appropriate layer. Controllers handle HTTP; services contain business logic; models define data shape.
-
-## JavaScript Standards
-
-- Target **Node.js LTS** (v20 or later).
-- Use `async/await` for asynchronous code; avoid callback pyramids.
-- Validate input at route boundaries; never trust client data.
-- Use strict equality (`===`) unless coercion is intentional.
-- Export only what other modules need.
-- Prefer `const` by default; use `let` when reassignment is required; avoid `var`.
-
-## Git Workflow
-
-1. Create a feature branch from `main` (or `master` until renamed):
-   ```bash
-   git checkout -b feature/short-description
-   ```
-2. Make small, logical commits with [Conventional Commits](https://www.conventionalcommits.org/) messages.
-3. Push the branch and open a pull request for review.
-4. Merge only after checks pass and the change is reviewed (self-review or peer review).
-5. Delete the feature branch after merge.
-
-**Branch naming:** `feature/`, `fix/`, `docs/`, `chore/`, `refactor/`
-
-## Conventional Commits
-
-Format: `<type>(<optional scope>): <description>`
-
-| Type | Use when |
-|------|----------|
-| `feat` | New feature |
-| `fix` | Bug fix |
-| `docs` | Documentation only |
-| `style` | Formatting, no logic change |
-| `refactor` | Code change, no feature or fix |
-| `test` | Adding or updating tests |
-| `chore` | Maintenance, tooling, dependencies |
-| `ci` | CI/CD configuration |
-
-Examples:
-
-```
-feat(auth): add JWT login endpoint
-fix(users): handle duplicate email on registration
-docs(readme): add Docker setup instructions
-chore(deps): upgrade express to 4.21
+### Constants
+```javascript
+// Use UPPER_SNAKE_CASE for constants
+const MAX_RETRY_ATTEMPTS = 3;
+const API_BASE_URL = 'https://api.example.com';
+const DEFAULT_TIMEOUT = 5000;
 ```
 
-Use imperative mood ("add", not "added"). Keep the subject line under 72 characters.
+### Classes
+```javascript
+// Use PascalCase for classes
+class UserService {
+  constructor() {
+    // Constructor
+  }
+}
 
-## Documentation Rules
+class DatabaseConnection {
+  // Class implementation
+}
+```
 
-- Update `README.md` when setup steps, scripts, or project structure change.
-- Add inline comments only for non-obvious logic; prefer self-documenting names.
-- Document environment variables in `.env.example` with brief comments.
-- Keep documentation accurate; remove or update stale instructions immediately.
+### Files & Folders
+- **Files**: Use camelCase for JavaScript files: `userController.js`, `authMiddleware.js`
+- **Folders**: Use lowercase kebab-case: `user-service/`, `api-routes/`
+- **Test files**: Add `.test.js` or `.spec.js` suffix: `userController.test.js`
 
-## Error Handling Guidelines
+### MongoDB Models
+```javascript
+// Use PascalCase for model names (singular)
+const User = mongoose.model('User', userSchema);
+const Product = mongoose.model('Product', productSchema);
+```
 
-- Use try/catch around async operations that can fail (database, external APIs).
-- Return consistent HTTP status codes and JSON error shapes from the API.
-- Log errors with enough context for debugging; never log secrets or passwords.
-- Fail fast on missing required environment variables at startup.
-- Provide user-friendly messages in responses; reserve stack traces for development logs.
+### Routes
+```javascript
+// Use RESTful conventions
+GET    /api/users          // Get all users
+GET    /api/users/:id      // Get user by ID
+POST   /api/users          // Create new user
+PUT    /api/users/:id      // Update user
+PATCH  /api/users/:id      // Partial update
+DELETE /api/users/:id      // Delete user
+```
 
-Example error response shape (future API):
+## 📂 Folder Organization
 
-```json
-{
-  "success": false,
-  "error": {
-    "message": "User not found",
-    "code": "USER_NOT_FOUND"
+### src/ Structure
+```
+src/
+├── config/          # Configuration files (database, env, etc.)
+│   ├── database.js
+│   └── environment.js
+├── controllers/     # Request handlers
+│   └── userController.js
+├── models/          # Mongoose models
+│   └── User.js
+├── routes/          # Route definitions
+│   └── userRoutes.js
+├── middleware/      # Custom middleware
+│   ├── authMiddleware.js
+│   ├── errorHandler.js
+│   └── validation.js
+├── services/        # Business logic
+│   └── userService.js
+├── utils/           # Helper functions
+│   ├── logger.js
+│   └── validator.js
+└── app.js          # Express app setup
+```
+
+### Separation of Concerns
+- **Controllers**: Handle HTTP requests/responses only
+- **Services**: Contain business logic
+- **Models**: Define data structure and database schema
+- **Middleware**: Handle cross-cutting concerns (auth, logging, validation)
+- **Utils**: Reusable utility functions
+
+## 🔧 JavaScript Standards
+
+### ES6+ Features
+```javascript
+// Use arrow functions for callbacks
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(n => n * 2);
+
+// Use destructuring
+const { name, email } = user;
+const [first, second] = array;
+
+// Use template literals
+const greeting = `Hello, ${userName}!`;
+
+// Use const/let, never var
+const API_KEY = 'abc123';
+let counter = 0;
+
+// Use async/await instead of callbacks
+async function fetchUser(id) {
+  try {
+    const user = await User.findById(id);
+    return user;
+  } catch (error) {
+    throw new Error(`Failed to fetch user: ${error.message}`);
+  }
+}
+
+// Use spread operator
+const newUser = { ...existingUser, verified: true };
+
+// Use optional chaining
+const city = user?.address?.city;
+```
+
+### Async Patterns
+```javascript
+// Prefer async/await
+async function createUser(userData) {
+  try {
+    const user = await User.create(userData);
+    return user;
+  } catch (error) {
+    throw error;
+  }
+}
+
+// Handle multiple async operations
+async function getUserWithPosts(userId) {
+  const [user, posts] = await Promise.all([
+    User.findById(userId),
+    Post.find({ userId })
+  ]);
+  return { user, posts };
+}
+```
+
+### Error Handling
+```javascript
+// Always use try-catch with async/await
+async function handler(req, res, next) {
+  try {
+    const result = await someAsyncOperation();
+    res.json(result);
+  } catch (error) {
+    next(error); // Pass to error middleware
+  }
+}
+
+// Create custom error classes
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValidationError';
+    this.statusCode = 400;
   }
 }
 ```
 
-## AI Collaboration Instructions
+## 🔀 Git Workflow
 
-When working with AI on this project:
+### Branch Naming
+```
+feature/user-authentication
+fix/memory-leak-in-logger
+docs/api-documentation
+refactor/database-connection
+test/user-service-coverage
+```
 
-1. **Read first** — Review `README.md`, this file, and relevant source before editing.
-2. **Minimal diffs** — Change only what the task requires; do not rewrite unrelated files.
-3. **Follow conventions** — Match naming, folder layout, and commit format defined here.
-4. **Explain trade-offs** — When multiple approaches exist, briefly state why one was chosen.
-5. **Verify changes** — Run tests and linters when they exist; fix introduced issues.
-6. **No secrets** — Never commit `.env`, API keys, tokens, or credentials.
-7. **Ask when unclear** — If requirements are ambiguous, clarify before large implementations.
-8. **Portfolio quality** — Documentation and code should reflect professional, beginner-friendly standards suitable for public GitHub review.
+### Commit Message Format
+```
+<type>(<scope>): <subject>
 
-## Code Review Checklist
+<body>
 
-Before considering work complete:
+<footer>
+```
 
-- [ ] Code follows naming and folder conventions
-- [ ] No secrets or sensitive data in commits
-- [ ] Error cases are handled appropriately
-- [ ] README and `.env.example` updated if behavior or setup changed
-- [ ] Commit messages follow Conventional Commits
-- [ ] Changes are scoped to the stated task
-- [ ] No unnecessary files or commented-out dead code
-- [ ] Tests added or updated for new behavior (when test suite exists)
+### Commit Types
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation only
+- `style`: Formatting, missing semicolons, etc.
+- `refactor`: Code change that neither fixes a bug nor adds a feature
+- `perf`: Performance improvement
+- `test`: Adding tests
+- `chore`: Maintenance, dependencies, configuration
+
+### Commit Examples
+```bash
+feat(auth): add JWT authentication middleware
+
+Implement JWT-based authentication with refresh tokens.
+Includes middleware for protected routes and token validation.
+
+Closes #15
+
+---
+
+fix(database): resolve connection pool exhaustion
+
+Properly close database connections after operations.
+Prevents memory leaks in long-running processes.
+
+---
+
+docs(api): add OpenAPI specification
+
+Complete API documentation with request/response examples
+for all endpoints.
+```
+
+### Commit Frequency
+- Commit **small, logical chunks** of work
+- Each commit should be **self-contained** and **functional**
+- Don't commit broken code to shared branches
+- Commit message should explain **why**, not just **what**
+
+## 📚 Documentation Rules
+
+### Code Comments
+```javascript
+/**
+ * Retrieves a user by their unique identifier
+ * 
+ * @param {string} userId - The unique user identifier
+ * @returns {Promise<Object>} The user object
+ * @throws {NotFoundError} When user doesn't exist
+ */
+async function getUserById(userId) {
+  // Validate UUID format before querying
+  if (!isValidUUID(userId)) {
+    throw new ValidationError('Invalid user ID format');
+  }
+  
+  const user = await User.findById(userId);
+  
+  if (!user) {
+    throw new NotFoundError(`User ${userId} not found`);
+  }
+  
+  return user;
+}
+
+// Complex logic deserves explanation
+// Calculate discount based on user tier and purchase history
+// Premium users get 20%, regular users get 10%
+const discount = user.tier === 'premium' ? 0.20 : 0.10;
+```
+
+### JSDoc Standards
+Use JSDoc for all public functions, especially in services and utilities:
+
+```javascript
+/**
+ * @typedef {Object} UserData
+ * @property {string} email - User email address
+ * @property {string} password - User password (hashed)
+ * @property {string} name - User full name
+ */
+
+/**
+ * Creates a new user account
+ * 
+ * @param {UserData} userData - The user information
+ * @returns {Promise<Object>} The created user object
+ * @throws {ValidationError} When user data is invalid
+ * @throws {DuplicateError} When email already exists
+ */
+async function createUser(userData) {
+  // Implementation
+}
+```
+
+### README Updates
+- Keep README.md updated with new features
+- Document environment variables in `.env.example`
+- Update installation instructions when dependencies change
+- Maintain accurate folder structure documentation
+
+## ⚠️ Error Handling Guidelines
+
+### Controller Level
+```javascript
+// Use try-catch and pass errors to middleware
+const createUser = async (req, res, next) => {
+  try {
+    const user = await userService.createUser(req.body);
+    res.status(201).json({ success: true, data: user });
+  } catch (error) {
+    next(error);
+  }
+};
+```
+
+### Service Level
+```javascript
+// Throw descriptive errors
+async function createUser(userData) {
+  if (!userData.email) {
+    throw new ValidationError('Email is required');
+  }
+  
+  const existingUser = await User.findOne({ email: userData.email });
+  if (existingUser) {
+    throw new DuplicateError('Email already registered');
+  }
+  
+  return await User.create(userData);
+}
+```
+
+### Error Middleware
+```javascript
+// Central error handler
+const errorHandler = (err, req, res, next) => {
+  const statusCode = err.statusCode || 500;
+  const message = err.message || 'Internal Server Error';
+  
+  // Log error details
+  logger.error({
+    message: err.message,
+    stack: err.stack,
+    url: req.url,
+    method: req.method
+  });
+  
+  res.status(statusCode).json({
+    success: false,
+    error: message,
+    ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+  });
+};
+```
+
+### Input Validation
+```javascript
+// Validate all user inputs
+const validateUserInput = (data) => {
+  const errors = [];
+  
+  if (!data.email || !isValidEmail(data.email)) {
+    errors.push('Valid email is required');
+  }
+  
+  if (!data.password || data.password.length < 8) {
+    errors.push('Password must be at least 8 characters');
+  }
+  
+  if (errors.length > 0) {
+    throw new ValidationError(errors.join(', '));
+  }
+};
+```
+
+## 🤖 AI Collaboration Instructions
+
+### When Working With Claude/AI Assistants
+
+1. **Provide Context**: Always reference this CLAUDE.md file when starting new features
+2. **Be Specific**: Clearly describe what you want to build
+3. **Review AI Code**: Always review generated code before committing
+4. **Ask Questions**: Request explanations for complex implementations
+5. **Iterate**: Refine AI-generated code through conversation
+
+### Effective Prompts
+```
+Good: "Create a user authentication middleware that verifies JWT tokens 
+and attaches user data to req.user. Follow our error handling conventions 
+in CLAUDE.md"
+
+Bad: "Make auth"
+```
+
+### Code Review Checklist for AI-Generated Code
+- [ ] Follows naming conventions
+- [ ] Includes proper error handling
+- [ ] Has JSDoc comments for public functions
+- [ ] Uses async/await correctly
+- [ ] Validates user inputs
+- [ ] No hardcoded credentials or secrets
+- [ ] Follows folder structure conventions
+- [ ] Includes appropriate logging
+- [ ] Handles edge cases
+- [ ] Is testable
+
+### AI Assistant Guidelines
+When Claude or another AI assistant is helping with this project:
+
+1. **Read this file first** before generating code
+2. **Follow all conventions** specified above
+3. **Generate complete implementations**, not pseudocode
+4. **Include error handling** in all async functions
+5. **Add JSDoc comments** to all functions
+6. **Suggest tests** when implementing new features
+7. **Explain trade-offs** when multiple approaches exist
+8. **Ask clarifying questions** before making assumptions
+9. **Reference relevant documentation** when suggesting libraries
+10. **Provide commit messages** following conventional commits
+
+## 🧪 Testing Guidelines
+
+### Test Structure
+```javascript
+describe('UserService', () => {
+  describe('createUser', () => {
+    it('should create a new user with valid data', async () => {
+      const userData = { email: 'test@example.com', password: 'password123' };
+      const user = await userService.createUser(userData);
+      
+      expect(user.email).toBe(userData.email);
+      expect(user.password).not.toBe(userData.password); // Should be hashed
+    });
+    
+    it('should throw ValidationError when email is missing', async () => {
+      const userData = { password: 'password123' };
+      
+      await expect(userService.createUser(userData))
+        .rejects
+        .toThrow(ValidationError);
+    });
+  });
+});
+```
+
+### Testing Priorities
+1. **Unit Tests**: Test individual functions in isolation
+2. **Integration Tests**: Test API endpoints with database
+3. **Coverage Goal**: Aim for 80%+ code coverage
+4. **Test Naming**: Use descriptive test names that explain behavior
+
+## 🔒 Security Best Practices
+
+### Never Commit
+- API keys, tokens, or credentials
+- `.env` files (use `.env.example` instead)
+- Database connection strings with credentials
+- Private keys or certificates
+
+### Always
+- Validate and sanitize user inputs
+- Use parameterized queries (Mongoose handles this)
+- Hash passwords with bcrypt
+- Use environment variables for configuration
+- Implement rate limiting on API endpoints
+- Keep dependencies updated
+- Use HTTPS in production
+
+## 📦 Dependency Management
+
+### Adding Dependencies
+```bash
+# Production dependencies
+npm install express mongoose dotenv
+
+# Development dependencies
+npm install --save-dev jest eslint prettier
+```
+
+### Updating Dependencies
+```bash
+# Check for outdated packages
+npm outdated
+
+# Update packages
+npm update
+
+# For major updates, review breaking changes first
+```
+
+---
+
+## 🎯 Quick Reference
+
+### File Template: Controller
+```javascript
+const userService = require('../services/userService');
+
+/**
+ * Get all users
+ */
+const getAllUsers = async (req, res, next) => {
+  try {
+    const users = await userService.getAllUsers();
+    res.json({ success: true, data: users });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { getAllUsers };
+```
+
+### File Template: Service
+```javascript
+const User = require('../models/User');
+const { ValidationError } = require('../utils/errors');
+
+/**
+ * Retrieve all users from database
+ * @returns {Promise<Array>} Array of user objects
+ */
+async function getAllUsers() {
+  return await User.find().select('-password');
+}
+
+module.exports = { getAllUsers };
+```
+
+### File Template: Model
+```javascript
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true
+  },
+  password: {
+    type: String,
+    required: true,
+    minlength: 8
+  },
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  }
+}, {
+  timestamps: true
+});
+
+module.exports = mongoose.model('User', userSchema);
+```
+
+---
+
+*This document should be referenced by all AI assistants working on this project. Update it as conventions evolve.*
+
+**Last Updated: 2026-07-30**
