@@ -1,0 +1,25 @@
+{
+  "name": "ai-capstone",
+  "version": "1.0.0",
+  "description": "AI-assisted software development capstone - Node.js/Express backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --forceExit",
+    "test:coverage": "jest --coverage --forceExit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faizu0102/ai-capstone.git"
+  },
+  "keywords": [],
+  "author": "Faiz Ahmed",
+  "license": "MIT",
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "supertest": "7.0.0"
+  }
+}
