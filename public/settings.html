@@ -1,0 +1,210 @@
+ — AI Capstone*, *::efre, *::after { box-sizing: borer-box; }
+
+    bod-apple-system, BlnkMcSystemFont, 'Segoe UI', Robotorif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      magin: 0;
+      paddng: 40px 20px;
+    }
+
+    .settings-card {
+      background: #ff;
+      border: 1px solid #ddd;
+      border-radius: 8px483
+
+      font-size: 1.5rem;
+      font-weight: 600;
+     margin: 0 0 24px;
+      111
+   
+20
+;
+      font-weight: 500;
+      font-size: 0.9rem6;
+      color: #333}
+
+  /* Required ield idicaor */
+    label .rqured-mark {
+      color: #c00;
+      marin-lef2px;
+      aria-hiden: "true"
+
+    input[type="text"],[type="email"]10px 122    font-size:1rem;
+   color: #1a1a1a;
+      transition: rder-color 0.15s;
+    }
+
+    input[type="tet"]:focu,
+    nput[type="emal"]:focus {
+      outlienone;
+      color: #0066cc;
+      -shadow: 0 0 0 3px rgba(0, 102, 204, 0.2)
+/* Invald state: border + patter (not color alone) */
+    in[aria-invalid="tru"] {
+      bode-clo:#c00;ackgrund-image: ul("ata:imag/svg+xml,%3Csvg xmlns='http://www.w3.og/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' stroke='%23c00' fill='none' strokewidth='1.5'/%3E%3Cline x1='8' y1='5' x2='8' y2='9' stroke='%2300' strke-width='1.5'/%3E%3Ccircle cx='8' cy='11' r='0.8' fil='%23c00'/%3E%3C/svg%3E");
+      background-repeat: n-repeat;
+      backgound-positionight 12px centr;
+      pading-right: 40px
+  /*Field-level esae */
+    .field-errordispaynone: 0.82rm;
+      color#c005
+      /* Non-color indicator: prepend icon text */
+.field-error::efore {
+      conen: "⚠ ";
+      ft-style:normal;
+    }
+
+    .field-error[aria-hidden="false"],
+    .field-error:not([aria-hidden]) display: lock;
+    }
+
+    .btn-sve {
+      display: inline-blo;
+      back66cc#fffborder-radius: 4x;
+      p14fnt-siz: 1em;
+      fontweght600  margin-top: 8px;  ransii background 0.15s;
+    }
+
+    .btn-save:
+     : #0052a3;
+    }
+
+    .btnsave:fous {
+      utine: none;
+      box-shadw 0  3px rga(0, 102, 204, 0.5)
+   
+
+    /* Success banner */.banner {
+      diplay: none;
+      backround: #e6f4ea;
+      border: 2px solid #2e7d32;
+      border-radius:4px;#1b520;
+      paddig: 12px 16px20;
+      font-weight: 500
+    }
+/*Non-colorincator on success */
+    .succes-bnner:before {
+     ctnt: "✓ ">
+  <main>
+    <div class="settings-card"    >
+
+      <!--
+        aria-live="polite": announces validation results to screen readers
+        without interrupting the user mid-typing.
+      --    
+       
+        novalidate
+        aria-label="User settings form"
+          !-- Name fiel -->
+        <d    
+            Full ame
+            <span clss="required-ark" aria-hidden="tru">*</span>
+              
+           
+           
+           
+           utompteam"
+            aia-required="true"
+           aria-describedb="name-err"
+           aria-ivlid="fals
+             !--
+            role="alert" + aria-le="ertive ensures the ro is
+            annunced immediately when it appeas.
+          ->
+          <pan
+           e-error"
+            class="fildrro"
+            le="alet
+            aria-live="assertive"
+          span    
+    !-- Email fiel -->
+        <d    
+             Address
+            span class="required-mark" aria-hidden="true">*<span>
+          </    
+           
+           
+           
+           utompte="email"
+            aia-requiredue"
+           aria-describedb="email-err"
+           ra-invaid=false"
+             span
+            i="emal-error"
+           field-
+           rolealrt"
+            ra-ive="asstive
+          ></span
+        
+    !--
+          Button has a meaningful accessible name via its visible text.
+          type="submit" ensures keyboar Enter triggers submisson.
+        --    it" class="btn-save" ara-label="Save setings changes
+          
+        utton>
+
+        <!--
+          Success state: uses role="status" for polite live annoncemen.
+          Not shown unil valid submissi.
+        --    
+         ="success-banner"
+          classess-banner"
+          rol="tatu"
+          arialive="polite"
+          aria-atoic=true"
+        
+          
+            m>
+    </div>
+  </ain(funti () {
+      'use tric';
+
+     const   cnst nmeInput = ocum.geElemtByIdnae);
+constemailInput=documntgtElmeById('mi'Error-errorError-errorcntsuccsBanner=success-baner');
+
+      /**
+       * Shows  fildlvel e mssage ad marks h ipuasinvalid.   *@param{HTMLInptEle} inpu
+       * @param {HTML} rrorEl
+       * @param {string} essge
+       */
+      function showError(nput, errorE, message) {
+        Elmessage  errorEl.style.isplay = 'blk';
+        ipusAtributearia-ivlid', 'tru;
+      }
+
+      /**
+       * Cer a field-level error and reets nvalid ate
+       * @paam {HTMLInputElent} input
+       * @param {HTMLElement} errrEl
+       */
+      function clarErrorinput, El {  errrEl.txtCon = '';
+        error.styl.display = 'non';
+        ipu.setAttributera-invaid, 'false';
+      }
+
+      /**
+       * Resets al error stte and hde he success banner
+       */
+      function estFor() {
+        clearErrr(namInput, namE  larrror(ailIpu, emailError);
+        Bannernoe';
+      }
+
+      frm.addEventLister('submit, async function (e) {
+        e.preventDefault();
+        resetForm();
+
+        const name = nameInput.value;
+        const email = emailInput.value  try {
+                      ,                // Dsplay ield-levelerrors returned from server
+            if  && dataerrors.    shwrror(naIpu, E,)  }
+            if (aarrors && daa.rrors.eail) {
+              showError(mailput, mlError, da.s.email        // Move focus to frst error ieldfor keyboard users
+            if  && datarrors.nme    naIpufocus();
+            } s if (da.s&&) {    eailIpufocus();
+            }
+          } s {
+            succssBaner.sle.spay = blok';
+            ucceBnn.fcus(     catch(rr)     //Networkorunexpecte error
+          showErrr(naIpu, namrror, 'An unxpce error ourrd Pae tragain.)
+        });)(
