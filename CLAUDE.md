@@ -802,6 +802,36 @@ module.exports = mongoose.model('User', userSchema);
 
 ---
 
+## 🧪 Settings Form Feature — Concrete Project Rules
+
+Rules derived from the AI workflow comparison experiment (branches `round-1-vague` vs `round-2-precise`).
+
+### Rule 1: Form validation must be implemented in a named, exported function — not inline in the route handler
+
+Every form's validation logic must live in a standalone, exported function (e.g., `validateSettings(name, email)` in `src/app.js`) that can be unit-tested independently of HTTP. A code review should fail if validation logic is embedded directly inside a `router.post()` or `app.post()` callback with no separate testable function.
+
+**Testable**: Running `const { validateSettings } = require('./src/app')` must succeed and the function must be callable without starting an Express server.
+
+### Rule 2: Every form input must have a visible `<label for>` element and an `aria-describedby` attribute pointing to its error message container
+
+A code review must fail if any `<input>` in a user-facing form is missing either a `<label for="...">` element with a matching `id` or an `aria-describedby` attribute that references the element displaying its validation error. The error element must have `role="alert"` so screen readers announce it when it appears. Using color alone (e.g., red border with no other indicator) to communicate an error is not acceptable.
+
+**Testable**: An HTML audit of any settings/form page must find a `<label for>` for every `<input>`, and the corresponding error span must have `role="alert"` and an `id` matching the input's `aria-describedby` value.
+
+### Rule 3: Every new form feature must include automated tests covering required fields, minimum-length validation, invalid format, valid submission, and whitespace-only input
+
+Before merging any branch that adds or modifies a form, the test suite must include: (a) a test for empty required fields returning errors, (b) a test for boundary-length inputs (e.g., name with 1 character fails, name with 2 characters passes), (c) a test for invalid format (e.g., malformed email), (d) a test for a valid submission returning success, and (e) a test for whitespace-only input being treated as empty. A PR with no test file for a new form will be rejected.
+
+**Testable**: `npm test` must exit with code 0 and the test file must contain assertions for all five cases listed above.
+
+### Rule 4: AI-generated code must be tested against all specified cases before committing
+
+Never commit AI-generated form code without running `npm test` locally and manually verifying each specified behavior case via HTTP or browser. In the vague-prompt experiment, name "A" silently passed validation — a bug that would have been committed without local verification. Every AI session that produces route handlers or validation logic must be followed by a local test run before `git commit`.
+
+**Testable**: The Git history for any form feature must show that the commit hash was created after a successful local `npm test` run (documented in the PR description).
+
+---
+
 *This document should be referenced by all AI assistants working on this project. Update it as conventions evolve.*
 
-**Last Updated: 2026-07-30**
+**Last Updated: 2026-08-12**
