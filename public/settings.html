@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    h1 { color: #333; }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    input.error {
+      border-color: red;
+    }
+    .error-msg {
+      color: red;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0056b3; }
+    #success-msg {
+      color: green;
+      margin-top: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+  <form id="settings-form">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" />
+      <div class="error-msg" id="name-error"></div>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" />
+      <div class="error-msg" id="email-error"></div>
+    </div>
+    <button type="submit">Save Changes</button>
+    <div id="success-msg">Settings saved successfully!</div>
+  </form>
+
+  <script>
+    const form = document.getElementById('settings-form');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+
+      // Clear previous errors
+      document.getElementById('name-error').textContent = '';
+      document.getElementById('email-error').textContent = '';
+      document.getElementById('name').classList.remove('error');
+      document.getElementById('email').classList.remove('error');
+      document.getElementById('success-msg').style.display = 'none';
+
+      const response = await fetch('/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+
+      const data = await response.json();
+
+      if (!data.success) {
+        if (data.errors.name) {
+          document.getElementById('name-error').textContent = data.errors.name;
+          document.getElementById('name').classList.add('error');
+        }
+        if (data.errors.email) {
+          document.getElementById('email-error').textContent = data.errors.email;
+          document.getElementById('email').classList.add('error');
+        }
+      } else {
+        document.getElementById('success-msg').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
