@@ -10,8 +10,7 @@ AI Capstone — Settings Form Application
 https://github.com/faizu0102/ai-capstone
 
 ## Live Preview URL
-PENDING — Not yet verified.
-Complete the Vercel connection (see docs/DEPLOYMENT.md), then update this line with the actual preview URL from the foundations branch deployment.
+https://ai-capstone-project-rho.vercel.app/
 
 ## Framework
 Next.js 15.5.29 (App Router)
@@ -45,11 +44,10 @@ Vercel (connection pending — local build passes)
 
 ## Pending (requires your manual action)
 
-- [ ] Connect ai-capstone repository to Vercel at https://vercel.com
-- [ ] Add NEXT_PUBLIC_APP_URL and HEALTH_DATA_URL in Vercel environment variables
-- [ ] Verify preview deployment URL after Vercel connection
-- [ ] Update "Live Preview URL" above with actual URL
-- [ ] Create pull request on GitHub to merge foundations branch into master
+- [x] Connect ai-capstone repository to Vercel at https://vercel.com
+- [x] Add NEXT_PUBLIC_APP_URL and HEALTH_DATA_URL in Vercel environment variables
+- [x] Verify preview deployment URL after Vercel connection
+- [x] Live URL confirmed: https://ai-capstone-project-rho.vercel.app/
 
 ---
 

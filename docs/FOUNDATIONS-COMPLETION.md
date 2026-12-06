@@ -112,7 +112,7 @@ Exit code: 0 ✅
 
 | Item | Status | Action Required |
 |------|--------|----------------|
-| Vercel project connection | PENDING | Go to vercel.com → Add Project → Import ai-capstone |
-| Preview deployment URL | PENDING | Complete Vercel connection |
-| Production deployment | PENDING | Merge to master after Vercel is connected |
-| Vercel environment variables | PENDING | Add in Vercel project settings |
+| Vercel project connection | ✅ DONE | — |
+| Preview deployment URL | ✅ DONE | https://ai-capstone-project-rho.vercel.app/ |
+| Production deployment | ✅ DONE | https://ai-capstone-project-rho.vercel.app/ |
+| Vercel environment variables | ✅ DONE | — |

@@ -68,11 +68,11 @@ foundations/phase-1-scaffold branch
 ```
 
 ## Latest Verified Preview URL
-PENDING — Not yet verified. Complete the Vercel connection steps above.
+https://ai-capstone-project-rho.vercel.app/
 
 ## Latest Verified Production URL
-PENDING — Not yet verified.
+https://ai-capstone-project-rho.vercel.app/
 
 ## Build Status
 Local build: ✅ PASSED — `npm run build` succeeded, 5 routes compiled.
-Vercel build: PENDING — awaiting project connection.
+Vercel build: ✅ PASSED — deployed and live.
